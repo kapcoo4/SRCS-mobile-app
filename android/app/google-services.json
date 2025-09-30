@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "212789361973",
+    "project_id": "srcs-15987",
+    "storage_bucket": "srcs-15987.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:212789361973:android:c852a6c555aa9fe430a07c",
+        "android_client_info": {
+          "package_name": "com.example.scrs"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCSjvKLT8OuwlyDFkoBcdFjWrjtzsu3m20"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
