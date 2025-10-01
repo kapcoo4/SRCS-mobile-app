@@ -43,7 +43,7 @@ class _CreateTaskState extends State<CreateTask> {
                           fontSize: 20,
                         ),
                       ),
-                      SizedBox(width: 20),
+                      Spacer(),
 
                       FilledButton(
                         onPressed: () {
@@ -67,6 +67,7 @@ class _CreateTaskState extends State<CreateTask> {
                           ),
                         ),
                       ),
+                      SizedBox(width: 5),
                       FilledButton(
                         onPressed: () {
                           Navigator.push(

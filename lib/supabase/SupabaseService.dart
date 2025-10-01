@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class Supabaseservice {
@@ -42,6 +44,7 @@ class Supabaseservice {
     String phoneNumber,
     String skills,
     String? otherskill,
+    String? profileImageUrl,
   ) async {
     try {
       final response = await _supabase.from('Volunteers').insert({
@@ -51,11 +54,39 @@ class Supabaseservice {
         'phone_number': phoneNumber,
         'skills': skills,
         'otherskill': otherskill,
+        'profile_image': profileImageUrl,
       });
 
       print("✅ Inserted successfully: $response");
     } catch (e) {
       print("❌ Error inserting event: $e");
+    }
+  }
+
+  Future<String?> uploadProfileImage(File file, String email) async {
+    try {
+      final fileExt = file.path.split('.').last;
+      final fileName = "${DateTime.now().millisecondsSinceEpoch}.$fileExt";
+
+      final filePath = "profile_images/$fileName";
+
+      await _supabase.storage
+          .from('volunteer_profiles')
+          .upload(
+            filePath,
+            file,
+            fileOptions: const FileOptions(cacheControl: '3600', upsert: false),
+          );
+
+      final imageUrl = _supabase.storage
+          .from('volunteer_profiles')
+          .getPublicUrl(filePath);
+
+      return imageUrl;
+    } catch (e, stacktrace) {
+      print("Upload Error: $e");
+      print(stacktrace);
+      return null;
     }
   }
 }

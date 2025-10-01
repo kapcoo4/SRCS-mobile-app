@@ -75,7 +75,8 @@ class _LoginpageState extends State<Loginpage> {
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 14),
                 height: 550,
-                width: 380,
+                // width: 380,
+                width: double.infinity,
                 decoration: BoxDecoration(
                   border: Border.all(color: Colors.grey.shade400),
                   borderRadius: BorderRadius.circular(12),

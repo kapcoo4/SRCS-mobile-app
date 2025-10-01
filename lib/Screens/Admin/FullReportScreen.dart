@@ -40,69 +40,65 @@ class _FullReportState extends State<FullReport> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        title: Column(
+          children: [
+            Text(
+              'Reports & Analytics',
+              style: GoogleFonts.poppins(
+                fontWeight: FontWeight.w600,
+                fontSize: 20,
+              ),
+            ),
+            Text(
+              'Performance Insights',
+              style: GoogleFonts.poppins(
+                fontWeight: FontWeight.w300,
+                fontSize: 17,
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: FilledButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => CreateTask()),
+                );
+              },
+              style: FilledButton.styleFrom(
+                backgroundColor: const Color.fromARGB(255, 207, 33, 20),
+                padding: EdgeInsets.all(10),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
+              child: Row(
+                children: [
+                  Icon(Icons.file_download_outlined, size: 25),
+                  SizedBox(width: 10),
+                  Text(
+                    'Export',
+                    style: GoogleFonts.poppins(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 18,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           child: Column(
             children: [
-              Container(
-                padding: EdgeInsets.all(15),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Reports & Analytics',
-                          style: GoogleFonts.poppins(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 20,
-                          ),
-                        ),
-                        Text(
-                          'Performance Insights',
-                          style: GoogleFonts.poppins(
-                            fontWeight: FontWeight.w300,
-                            fontSize: 17,
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(width: 20),
-
-                    FilledButton(
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => CreateTask()),
-                        );
-                      },
-                      style: FilledButton.styleFrom(
-                        backgroundColor: const Color.fromARGB(255, 207, 33, 20),
-                        padding: EdgeInsets.all(10),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(Icons.file_download_outlined, size: 25),
-                          SizedBox(width: 10),
-                          Text(
-                            'Export',
-                            style: GoogleFonts.poppins(
-                              fontWeight: FontWeight.w600,
-                              fontSize: 18,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
               Divider(thickness: 1),
               SizedBox(height: 10),
 
@@ -201,7 +197,7 @@ class _FullReportState extends State<FullReport> {
   Widget _buildSection() {
     switch (activeSection) {
       case 'events':
-        return Eventprogress();
+        return EventProgress();
 
       case 'volunteers':
         return Column(

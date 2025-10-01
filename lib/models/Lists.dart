@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:scrs/Screens/Admin/VolunteerDetailspage.dart';
 import 'package:scrs/Screens/Volunteers/Eventdetailspage.dart';
 import 'package:scrs/Screens/Admin/ViewEventDetails.dart';
 import 'package:scrs/models/models.dart';
@@ -109,7 +110,47 @@ class _AdminEventListState extends State<AdminEventList> {
   }
 }
 
-//
+// class VolunteerList extends StatefulWidget {
+//   const VolunteerList({super.key});
+//   @override
+//   State<VolunteerList> createState() => _VolunteerListState();
+// }
+
+// class _VolunteerListState extends State<VolunteerList> {
+//   final SupabaseClient _supabase = Supabase.instance.client;
+//   Future<List<Map<String, dynamic>>> fetchVolunteers() async {
+//     final response = await _supabase.from('Volunteers').select();
+//     return List<Map<String, dynamic>>.from(response);
+//   }
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return FutureBuilder<List<Map<String, dynamic>>>(
+//       future: fetchVolunteers(),
+//       builder: (context, snapshot) {
+//         if (snapshot.connectionState == ConnectionState.waiting) {
+//           return const Center(child: CircularProgressIndicator());
+//         }
+//         if (snapshot.hasError) {
+//           return Center(child: Text("Error: ${snapshot.error}"));
+//         }
+//         if (!snapshot.hasData || snapshot.data!.isEmpty) {
+//           return const Center(child: Text("No volunteers found"));
+//         }
+//         final volunteers = snapshot.data!;
+//         return Column(
+//           children:
+//               volunteers.map((v) {
+//                 return Padding(
+//                   padding: const EdgeInsets.only(bottom: 12),
+//                   child: VolunteerCard(volunteer: v),
+//                 );
+//               }).toList(),
+//         );
+//       },
+//     );
+//   }
+// }
 
 class VolunteerList extends StatefulWidget {
   const VolunteerList({super.key});
@@ -119,6 +160,7 @@ class VolunteerList extends StatefulWidget {
 
 class _VolunteerListState extends State<VolunteerList> {
   final SupabaseClient _supabase = Supabase.instance.client;
+
   Future<List<Map<String, dynamic>>> fetchVolunteers() async {
     final response = await _supabase.from('Volunteers').select();
     return List<Map<String, dynamic>>.from(response);

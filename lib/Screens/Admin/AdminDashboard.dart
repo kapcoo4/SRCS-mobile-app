@@ -65,7 +65,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                    SizedBox(width: 100),
+                    Spacer(),
                     GestureDetector(
                       onTap: () {
                         Navigator.push(
@@ -108,7 +108,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
                 SizedBox(height: 20),
 
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
                     StatCard(
                       title: 'Total Events',
@@ -323,6 +323,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
 
             SizedBox(height: 20),
             DashboardStats(),
+            SizedBox(height: 10),
             FilledButton(
               onPressed: () {
                 Navigator.push(

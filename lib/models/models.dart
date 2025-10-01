@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:scrs/Screens/Admin/VolunteerDetailspage.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class CustomTextfield extends StatelessWidget {
   final String label;
@@ -119,9 +120,17 @@ class FullVolunteerCard extends StatelessWidget {
       ),
       child: Column(
         children: [
+          // CircleAvatar(
+          //   radius: 70,
+          //   backgroundImage: AssetImage("Images/profile.jpg"),
+          // ),
           CircleAvatar(
             radius: 70,
-            backgroundImage: AssetImage("Images/profile.jpg"),
+            backgroundImage:
+                profileimage.isNotEmpty
+                    ? NetworkImage(profileimage) // ✅ show uploaded image
+                    : const AssetImage("Images/profile.jpg")
+                        as ImageProvider, // fallback
           ),
           SizedBox(height: 40),
           Text(
@@ -182,3 +191,104 @@ class FullVolunteerCard extends StatelessWidget {
     );
   }
 }
+
+// class FullVolunteerCard extends StatelessWidget {
+//   final String name;
+//   final String email;
+//   final String phone;
+//   final String location;
+//   final String profileimage; // Supabase storage file path
+
+//   const FullVolunteerCard({
+//     super.key,
+//     required this.name,
+//     required this.email,
+//     required this.phone,
+//     required this.location,
+//     required this.profileimage,
+//   });
+
+//   @override
+//   Widget build(BuildContext context) {
+//     // Convert the file path into a Supabase public URL
+//     final imageUrl =
+//         profileimage.isNotEmpty
+//             ? Supabase.instance.client.storage
+//                 .from('volunteer_pfp') // your bucket name
+//                 .getPublicUrl(profileimage)
+//             : '';
+
+//     return Container(
+//       padding: EdgeInsets.all(12),
+//       decoration: BoxDecoration(
+//         border: Border.all(color: Colors.grey.shade400),
+//         borderRadius: BorderRadius.circular(12),
+//       ),
+//       child: Column(
+//         children: [
+//           CircleAvatar(
+//             radius: 70,
+//             backgroundImage:
+//                 imageUrl.isNotEmpty
+//                     ? NetworkImage(imageUrl)
+//                     : const AssetImage("assets/images/profile.jpg")
+//                         as ImageProvider,
+//           ),
+//           const SizedBox(height: 40),
+//           Text(
+//             name,
+//             style: GoogleFonts.poppins(
+//               fontWeight: FontWeight.w600,
+//               fontSize: 18,
+//             ),
+//           ),
+//           const SizedBox(height: 10),
+//           Row(
+//             mainAxisAlignment: MainAxisAlignment.center,
+//             children: [
+//               const Icon(Icons.email_outlined),
+//               const SizedBox(width: 5),
+//               Text(
+//                 email,
+//                 style: GoogleFonts.poppins(
+//                   fontWeight: FontWeight.w400,
+//                   fontSize: 16,
+//                 ),
+//               ),
+//             ],
+//           ),
+//           const SizedBox(height: 10),
+//           Row(
+//             mainAxisAlignment: MainAxisAlignment.center,
+//             children: [
+//               const Icon(Icons.phone_outlined),
+//               const SizedBox(width: 5),
+//               Text(
+//                 phone,
+//                 style: GoogleFonts.poppins(
+//                   fontWeight: FontWeight.w400,
+//                   fontSize: 16,
+//                 ),
+//               ),
+//             ],
+//           ),
+//           const SizedBox(height: 10),
+//           Row(
+//             mainAxisAlignment: MainAxisAlignment.center,
+//             children: [
+//               const Icon(Icons.location_on_outlined),
+//               const SizedBox(width: 5),
+//               Text(
+//                 location,
+//                 style: GoogleFonts.poppins(
+//                   fontWeight: FontWeight.w400,
+//                   fontSize: 16,
+//                 ),
+//               ),
+//             ],
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+// }
