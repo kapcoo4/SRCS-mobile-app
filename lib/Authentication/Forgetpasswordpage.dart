@@ -59,7 +59,7 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                       onPressed: () {},
                       style: FilledButton.styleFrom(
                         padding: EdgeInsets.symmetric(vertical: 10),
-                        backgroundColor: const Color.fromARGB(255, 219, 42, 42),
+                        backgroundColor: Appcolors().deepred,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),

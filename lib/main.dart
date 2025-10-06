@@ -43,15 +43,14 @@
 //   }
 // }
 
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter/material.dart';
-import 'package:scrs/Authentication/Auth_gate.dart';
+import 'package:scrs/Authentication/AuthServices.dart';
 import 'package:scrs/notification_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-// Background handler (mobile only)
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp();
   print("🔔 Background message: ${message.notification?.title}");
@@ -60,30 +59,31 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Firebase init for web vs mobile
   if (kIsWeb) {
+    // Web needs explicit FirebaseOptions
     await Firebase.initializeApp(
       options: const FirebaseOptions(
-        apiKey:
-            "AIzaSyDFJyKb2S54NW8gNPW2sExN1ANFy-Z7PWE", // 🔑 from Firebase web config
-        appId: "1:212789361973:web:19e333d8afc675c630a07c",
-        messagingSenderId: "212789361973",
+        apiKey: "AIzaSyDFJyKb2S54NW8gNPW2sExN1ANFy-Z7PWE",
+        authDomain: "srcs-15987.firebaseapp.com",
         projectId: "srcs-15987",
         storageBucket: "srcs-15987.firebasestorage.app",
+        messagingSenderId: "212789361973",
+        appId: "1:212789361973:web:19e333d8afc675c630a07c",
       ),
     );
   } else {
+    // Mobile auto-detects from google-services.json / plist
     await Firebase.initializeApp();
-
-    // Background handler (mobile only)
-    FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
-
-    // Notifications (mobile only)
-    final notificationService = NotificationService();
-    await notificationService.init();
   }
 
-  // Supabase init (works both on web and mobile)
+  // Background handler
+  if (!kIsWeb) {
+    FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+  }
+  // Initialize notifications
+  final notificationService = NotificationService();
+  await notificationService.init();
+
   await Supabase.initialize(
     url: "https://cwafhrejeeejzrksrdcc.supabase.co",
     anonKey:
@@ -99,9 +99,11 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      navigatorKey:
-          navigatorKey, // make sure this is defined in notification_service.dart
-      theme: ThemeData(scaffoldBackgroundColor: Colors.white),
+      navigatorKey: navigatorKey,
+      theme: ThemeData(
+        scaffoldBackgroundColor: Colors.white,
+        colorSchemeSeed: Colors.red,
+      ),
       debugShowCheckedModeBanner: false,
       home: AuthGate(),
     );

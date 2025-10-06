@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:googleapis_auth/auth_io.dart' as auth;
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class AdminPage extends StatefulWidget {
   const AdminPage({super.key});
@@ -56,6 +57,13 @@ class _AdminPageState extends State<AdminPage> {
       );
 
       if (response.statusCode == 200) {
+        // ✅ Save to Supabase
+        final supabase = Supabase.instance.client;
+        await supabase.from('notifications').insert({
+          'title': _titleController.text,
+          'message': _bodyController.text,
+        });
+
         ScaffoldMessenger.of(
           context,
         ).showSnackBar(const SnackBar(content: Text("✅ Notification sent!")));

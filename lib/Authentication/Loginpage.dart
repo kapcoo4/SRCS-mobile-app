@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:scrs/Authentication/AuthServices.dart';
-import 'package:scrs/Authentication/Auth_gate.dart';
 import 'package:scrs/Screens/Admin/AdminDashboard.dart';
 import 'package:scrs/Authentication/Forgetpasswordpage.dart';
 import 'package:scrs/Authentication/Registerpage.dart';
@@ -74,9 +73,10 @@ class _LoginpageState extends State<Loginpage> {
               SizedBox(height: 40),
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 14),
-                height: 550,
+                // height: 550,
                 // width: 380,
-                width: double.infinity,
+                height: MediaQuery.of(context).size.height * 0.7,
+                width: MediaQuery.of(context).size.width * 0.9,
                 decoration: BoxDecoration(
                   border: Border.all(color: Colors.grey.shade400),
                   borderRadius: BorderRadius.circular(12),
@@ -121,12 +121,7 @@ class _LoginpageState extends State<Loginpage> {
                         },
                         style: FilledButton.styleFrom(
                           padding: EdgeInsets.symmetric(vertical: 10),
-                          backgroundColor: const Color.fromARGB(
-                            255,
-                            219,
-                            42,
-                            42,
-                          ),
+                          backgroundColor: Appcolors().deepred,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
                           ),
@@ -154,12 +149,13 @@ class _LoginpageState extends State<Loginpage> {
                         'Forgot Password?',
                         style: GoogleFonts.poppins(
                           fontSize: 18,
-                          color: Color.fromARGB(255, 219, 42, 42),
+                          color: Appcolors().deepred,
                         ),
                       ),
                     ),
                     SizedBox(height: 20),
                     Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         GestureDetector(
                           onTap: () {
@@ -171,7 +167,7 @@ class _LoginpageState extends State<Loginpage> {
                             );
                           },
                           child: Text(
-                            'Dont have an Account?',
+                            'New Member?',
                             style: GoogleFonts.poppins(fontSize: 18),
                           ),
                         ),
@@ -189,7 +185,7 @@ class _LoginpageState extends State<Loginpage> {
                             'Register Here',
                             style: GoogleFonts.poppins(
                               fontSize: 18,
-                              color: Color.fromARGB(255, 219, 42, 42),
+                              color: Appcolors().deepred,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -199,6 +195,7 @@ class _LoginpageState extends State<Loginpage> {
                   ],
                 ),
               ),
+              SizedBox(height: 20),
             ],
           ),
         ),
